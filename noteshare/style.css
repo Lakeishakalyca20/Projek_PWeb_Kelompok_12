@@ -1,0 +1,298 @@
+:root {
+    --blue: #b0d4e8;
+    --moss: #8a9a5b;
+    --moss-d: #6b7a43;
+    --van: #f6edc8;
+    --txt: #2d3a2e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: var(--van);
+    color: var(--txt);
+}
+
+a {
+    color: var(--moss-d);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--blue);
+    padding: 10px 20px;
+}
+
+.top a {
+    text-decoration: none;
+    color: var(--txt);
+    font-size: 20px;
+}
+
+.brand {
+    font-weight: bold;
+}
+
+.burger {
+    background: none;
+    border: 0;
+    font-size: 26px;
+    cursor: pointer;
+    margin: 0;
+    color: var(--txt);
+    padding: 0;
+}
+
+#menu {
+    position: fixed;
+    top: 0;
+    right: -220px;
+    width: 210px;
+    height: 100%;
+    background: var(--blue);
+    padding: 70px 16px;
+    transition: 0.25s;
+    z-index: 9;
+    box-shadow: -2px 0 6px rgba(0, 0, 0, 0.15);
+}
+
+#menu.buka {
+    right: 0;
+}
+
+#menu a {
+    display: block;
+    padding: 12px 8px;
+    text-decoration: none;
+    color: var(--txt);
+    border-bottom: 1px solid #fff8;
+}
+
+main {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 0 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.kartu {
+    position: relative;
+    background: #fff;
+    border: 2px solid var(--blue);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.kartu a {
+    text-decoration: none;
+    color: var(--txt);
+}
+
+.kartu img,
+.ext {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--blue);
+}
+
+.ext {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.kartu h4 {
+    margin: 8px 0 4px;
+}
+
+.meta {
+    font-size: 12px;
+}
+
+.love {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font-size: 20px;
+    color: #c0392b !important;
+}
+
+.box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 2px solid var(--blue);
+}
+
+.auth {
+    max-width: 360px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.auth .box {
+    background: var(--blue);
+    border: 0;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin: 10px 0 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 20px;
+    background: #fff;
+    font-family: inherit;
+}
+
+textarea {
+    border-radius: 12px;
+}
+
+button,
+.btn {
+    background: var(--moss);
+    color: #fff;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.btn.alt {
+    background: var(--blue);
+    color: var(--txt);
+}
+
+.cari {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.cari button {
+    margin: 0;
+}
+
+.alert {
+    background: #f8d7da;
+    color: #842029;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.ok {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 760px) {
+    .detail {
+        grid-template-columns: 1fr;
+    }
+}
+
+.prev {
+    width: 100%;
+    height: 480px;
+    border: 0;
+    border-radius: 10px;
+    background: #eee;
+}
+
+.prev img {
+    max-width: 100%;
+}
+
+.komen {
+    border-left: 3px solid var(--moss);
+    padding-left: 10px;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.balas {
+    margin-left: 24px;
+}
+
+.tabs a {
+    display: inline-block;
+    padding: 8px 18px;
+    background: var(--blue);
+    border-radius: 10px 10px 0 0;
+    text-decoration: none;
+    color: var(--txt);
+    margin-right: 4px;
+}
+
+.tabs a.on {
+    background: var(--moss);
+    color: #fff;
+}
+
+.dua {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 760px) {
+    .dua {
+        grid-template-columns: 1fr;
+    }
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    opacity: 0.7;
+}
