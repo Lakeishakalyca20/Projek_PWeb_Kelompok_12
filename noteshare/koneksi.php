@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$db = new mysqli("127.0.0.1", "root", "", "noteshare", 3308);
+$db = new mysqli("127.0.0.1", "root", "", "noteshare", 3306);
 
 if ($db->connect_error) {
     die("Koneksi gagal");
