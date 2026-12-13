@@ -71,15 +71,5 @@ body { overflow-x:hidden; }
     <p>Belum ada catatan. <a href="upload.php">Upload yang pertama!</a></p>
 <?php endif; ?>
 
-<!-- TAMBAHAN: sidebar kanan dan penutup -->
-</div>
-<nav class="samping">
-    <a href="beranda.php">🏠 Beranda</a>   <!-- baris 77 baru -->
-    <a href="profil.php">👤 Profil</a>
-    <a href="catatan_saya.php">📄 Catatan</a>
-    <a href="upload.php">⬆ Upload</a>
-    <a href="logout.php">⎋ Log out</a>
-</nav>
-</div>
 
 <?php include 'footer.php'; ?>
