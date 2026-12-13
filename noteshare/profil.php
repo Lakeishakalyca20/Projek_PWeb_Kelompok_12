@@ -91,6 +91,17 @@ $u = $st->get_result()->fetch_assoc();
 if (!$u) {
     die("Pengguna tidak ditemukan.");
 }
+$univ = $u['univ'] ?? '';
+$ig   = $u['link_ig'] ?? '';
+$ln   = $u['link_linkedin'] ?? '';
+$lihat_orang_lain = ($id != $_SESSION['uid']);
+
+function url_aman($s) {
+    $s = trim($s);
+    if ($s === '') return '';
+    if (!preg_match('#^https?://#i', $s)) $s = 'https://' . $s;
+    return $s;
+}
 
 $data = ambil_catatan($db, "c.user_id=? AND c.status='publish'", "c.created_at DESC", 30, "i", [$id]);
 
@@ -128,23 +139,26 @@ include 'header.php';
             <?php endif; ?>
         </div>
         <h3><?= e($u['nama']) ?></h3>
-        <p>
-            <?= e($u['univ']) ?><br>
-            NIM: <?= e($u['nim']) ?>
-        </p>
+                <?php if ($lihat_orang_lain): ?>
+            <?php if ($univ !== ''): ?>
+                <p><?= e($univ) ?></p>
+            <?php endif; ?>
 
-        <?php if ($u['link_ig']): ?>
-            <p><a href="<?= e($u['link_ig']) ?>" target="_blank" rel="noopener">Instagram</a></p>
+            <?php if (!empty($u['bio'])): ?>
+                <p><?= nl2br(e($u['bio'])) ?></p>
+            <?php endif; ?>
+
+            <?php if ($ig !== ''): ?>
+                <p><a href="<?= e(url_aman($ig)) ?>" target="_blank" rel="noopener">Instagram</a></p>
+            <?php endif; ?>
+
+            <?php if ($ln !== ''): ?>
+                <p><a href="<?= e(url_aman($ln)) ?>" target="_blank" rel="noopener">LinkedIn</a></p>
+            <?php endif; ?>
         <?php endif; ?>
-
-        <?php if ($u['link_linkedin']): ?>
-            <p><a href="<?= e($u['link_linkedin']) ?>" target="_blank" rel="noopener">LinkedIn</a></p>
-        <?php endif; ?>
-
-        <p><?= nl2br(e($u['bio'])) ?></p>
-
         <?php if ($id == $_SESSION['uid']): ?>
             <a class="btn" href="profil_edit.php">Ubah</a>
+
 
             <!-- TAMBAHAN: tombol Hapus Akun -->
             <?php if (!empty($pesan_hapus)): ?>
