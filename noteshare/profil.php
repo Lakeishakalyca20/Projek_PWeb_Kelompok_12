@@ -26,6 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_akun'])) {
         $st->execute();
         $files = $st->get_result()->fetch_all(MYSQLI_ASSOC);
 
+        // Foto profil & banner
+        $st = $db->prepare("SELECT * FROM users WHERE id=?");
+        $st->bind_param("i", $x);
+        $st->execute();
+        $akun = $st->get_result()->fetch_assoc();
+
         $milik = "(SELECT id FROM catatan WHERE user_id=$x)";
 
         // Data yang menempel pada catatan milik user
@@ -59,6 +65,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_akun'])) {
                 }
             }
         }
+        foreach (['foto', 'banner'] as $k) {
+            if (!empty($akun[$k])) {
+                $p = __DIR__ . '/uploads_profil/' . basename($akun[$k]);
+                if (is_file($p)) {
+                    unlink($p);
+                }
+            }
+        }
 
         session_destroy();
         header("Location: login.php");
@@ -83,11 +97,16 @@ $data = ambil_catatan($db, "c.user_id=? AND c.status='publish'", "c.created_at D
 include 'header.php';
 ?>
 
-<!-- TAMBAHAN: kartu catatan tidak memanjang ke bawah -->
 <style>
+/* kartu catatan tidak memanjang ke bawah */
 .dua { align-items: start; }
 .dua .grid { align-items: start; align-content: start; }
 .dua .grid > * { height: auto; min-height: 0; align-self: start; }
+
+/* foto profil & sampul */
+.kartu-profil.punya-banner:has(> .avatar)::before { background: var(--banner) center / cover no-repeat; }
+.kartu-profil .avatar { overflow: hidden; }
+.kartu-profil .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 </style>
 
 <h2>Catatan yang dipublish <?= e($u['nama']) ?></h2>
@@ -100,8 +119,14 @@ include 'header.php';
         <?php endwhile; ?>
     </div>
 
-    <div class="box" style="text-align:center">
-        <div class="avatar">👤</div>
+    <div class="box kartu-profil <?= !empty($u['banner']) ? 'punya-banner' : '' ?>"
+         style="text-align:center;<?php if (!empty($u['banner'])): ?> --banner: url('uploads_profil/<?= e($u['banner']) ?>');<?php endif; ?>">
+        <div class="avatar">
+            👤
+            <?php if (!empty($u['foto'])): ?>
+                <img src="uploads_profil/<?= e($u['foto']) ?>" alt="Foto profil">
+            <?php endif; ?>
+        </div>
         <h3><?= e($u['nama']) ?></h3>
         <p>
             <?= e($u['univ']) ?><br>
