@@ -1,9 +1,18 @@
+/* ==========================================================
+   Palet: hijau soft (sage) + kuning soft (butter) + biru soft (sky)
+   Semua class lama tetap sama, tinggal ganti file CSS-nya.
+   ========================================================== */
 :root {
-    --blue: #b0d4e8;
-    --moss: #8a9a5b;
-    --moss-d: #6b7a43;
-    --van: #f6edc8;
-    --txt: #2d3a2e;
+    --blue: #bfe0ee;        /* biru langit lembut */
+    --blue-d: #8fc3dc;      /* biru lebih pekat (hover/border) */
+    --moss: #9bb386;        /* hijau sage */
+    --moss-d: #6f8a5a;      /* hijau tua lembut (link, hover) */
+    --mint: #dcecd2;        /* hijau muda (aksen halus) */
+    --van: #fbf3cf;         /* kuning butter (background) */
+    --sun: #f7e7a0;         /* kuning sedikit lebih kuat */
+    --card: #fffdf3;        /* putih hangat untuk kartu */
+    --txt: #2f3d33;
+    --shadow: 0 3px 10px rgba(111, 138, 90, 0.18);
 }
 
 * {
@@ -11,22 +20,34 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     margin: 0;
-    background: var(--van);
+    background: linear-gradient(180deg, var(--van) 0%, var(--mint) 100%) fixed;
     color: var(--txt);
+    line-height: 1.5;
 }
 
 a {
     color: var(--moss-d);
 }
 
+a:hover {
+    color: var(--txt);
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue-d);
+    outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
 .top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--blue);
+    background: linear-gradient(90deg, var(--blue) 0%, var(--mint) 100%);
     padding: 10px 20px;
+    border-bottom: 3px solid var(--sun);
 }
 
 .top a {
@@ -55,11 +76,11 @@ a {
     right: -220px;
     width: 210px;
     height: 100%;
-    background: var(--blue);
+    background: linear-gradient(180deg, var(--blue) 0%, var(--mint) 100%);
     padding: 70px 16px;
     transition: 0.25s;
     z-index: 9;
-    box-shadow: -2px 0 6px rgba(0, 0, 0, 0.15);
+    box-shadow: -2px 0 8px rgba(47, 61, 51, 0.18);
 }
 
 #menu.buka {
@@ -71,7 +92,12 @@ a {
     padding: 12px 8px;
     text-decoration: none;
     color: var(--txt);
-    border-bottom: 1px solid #fff8;
+    border-bottom: 1px solid #fff9;
+    border-radius: 8px;
+}
+
+#menu a:hover {
+    background: var(--sun);
 }
 
 main {
@@ -80,6 +106,7 @@ main {
     padding: 0 16px;
 }
 
+/* ---------- Kartu ---------- */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -88,10 +115,15 @@ main {
 
 .kartu {
     position: relative;
-    background: #fff;
+    background: var(--card);
     border: 2px solid var(--blue);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 10px;
+    box-shadow: var(--shadow);
+}
+
+.kartu:hover {
+    border-color: var(--moss);
 }
 
 .kartu a {
@@ -104,7 +136,7 @@ main {
     width: 100%;
     height: 120px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--blue);
 }
 
@@ -114,6 +146,7 @@ main {
     justify-content: center;
     font-weight: bold;
     font-size: 22px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--sun) 100%);
 }
 
 .kartu h4 {
@@ -122,6 +155,7 @@ main {
 
 .meta {
     font-size: 12px;
+    color: #5b6b5f;
 }
 
 .love {
@@ -129,17 +163,19 @@ main {
     right: 12px;
     bottom: 10px;
     font-size: 20px;
-    color: #c0392b !important;
+    color: #d9626b !important;
 }
 
 .box {
-    background: #fff;
-    border-radius: 12px;
+    background: var(--card);
+    border-radius: 14px;
     padding: 18px;
     margin-bottom: 14px;
     border: 2px solid var(--blue);
+    box-shadow: var(--shadow);
 }
 
+/* ---------- Login / Register ---------- */
 .auth {
     max-width: 360px;
     margin: 60px auto;
@@ -147,10 +183,11 @@ main {
 }
 
 .auth .box {
-    background: var(--blue);
+    background: linear-gradient(160deg, var(--blue) 0%, var(--mint) 100%);
     border: 0;
 }
 
+/* ---------- Form ---------- */
 label {
     display: block;
     text-align: left;
@@ -163,11 +200,19 @@ input,
 textarea,
 select {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #bbb;
+    padding: 10px 14px;
+    border: 1px solid var(--blue-d);
     border-radius: 20px;
     background: #fff;
     font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--moss);
+    box-shadow: 0 0 0 3px var(--sun);
 }
 
 textarea {
@@ -176,7 +221,7 @@ textarea {
 
 button,
 .btn {
-    background: var(--moss);
+    background: var(--moss-d);
     color: #fff;
     border: 0;
     padding: 10px 18px;
@@ -186,9 +231,21 @@ button,
     display: inline-block;
     margin-top: 12px;
     font-size: 14px;
+    transition: background 0.2s;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--moss);
+    color: #fff;
 }
 
 .btn.alt {
+    background: var(--sun);
+    color: var(--txt);
+}
+
+.btn.alt:hover {
     background: var(--blue);
     color: var(--txt);
 }
@@ -203,19 +260,21 @@ button,
     margin: 0;
 }
 
+/* ---------- Alert ---------- */
 .alert {
-    background: #f8d7da;
-    color: #842029;
+    background: #fbe0dc;
+    color: #8a2f2a;
     padding: 10px;
     border-radius: 10px;
     margin-bottom: 10px;
 }
 
 .ok {
-    background: #d1e7dd;
-    color: #0f5132;
+    background: var(--mint);
+    color: #2f5a35;
 }
 
+/* ---------- Detail ---------- */
 .detail {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -233,7 +292,7 @@ button,
     height: 480px;
     border: 0;
     border-radius: 10px;
-    background: #eee;
+    background: #f1f1e8;
 }
 
 .prev img {
@@ -241,16 +300,20 @@ button,
 }
 
 .komen {
-    border-left: 3px solid var(--moss);
-    padding-left: 10px;
+    border-left: 4px solid var(--moss);
+    background: #fffbe6;
+    border-radius: 0 10px 10px 0;
+    padding: 6px 10px;
     margin: 10px 0;
     font-size: 14px;
 }
 
 .balas {
     margin-left: 24px;
+    border-left-color: var(--blue-d);
 }
 
+/* ---------- Tabs ---------- */
 .tabs a {
     display: inline-block;
     padding: 8px 18px;
@@ -261,8 +324,12 @@ button,
     margin-right: 4px;
 }
 
+.tabs a:hover {
+    background: var(--sun);
+}
+
 .tabs a.on {
-    background: var(--moss);
+    background: var(--moss-d);
     color: #fff;
 }
 
@@ -282,7 +349,9 @@ button,
     width: 90px;
     height: 90px;
     border-radius: 50%;
-    background: var(--blue);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--sun) 100%);
+    border: 3px solid #fff;
+    box-shadow: var(--shadow);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -294,24 +363,68 @@ footer {
     text-align: center;
     padding: 20px;
     font-size: 12px;
-    opacity: 0.7;
+    opacity: 0.75;
 }
 
-.kartu-wrap { position: relative; }
+/* ---------- Menu titik tiga (hapus dll.) ---------- */
+.kartu-wrap {
+    position: relative;
+}
 
-.menu-titik { position: absolute; top: 14px; right: 14px; z-index: 5; }
+.menu-titik {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+}
+
 .btn-titik {
-  background: rgba(255,255,255,.9); border: none; border-radius: 50%;
-  width: 30px; height: 30px; font-size: 18px; cursor: pointer;
+    background: rgba(255, 253, 243, 0.92);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--txt);
+    margin: 0;
+    padding: 0;
 }
+
+.btn-titik:hover {
+    background: var(--sun);
+}
+
 .menu-isi {
-  display: none; position: absolute; right: 0; top: 34px;
-  background: #fff; border: 1px solid #ccc; border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.15); min-width: 140px;
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 34px;
+    background: var(--card);
+    border: 1px solid var(--blue-d);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    min-width: 140px;
+    overflow: hidden;
 }
-.menu-isi.show { display: block; }
+
+.menu-isi.show {
+    display: block;
+}
+
 .menu-isi button {
-  width: 100%; padding: 8px 12px; border: none; background: none;
-  text-align: left; cursor: pointer; color: #b00020; white-space: nowrap;
+    width: 100%;
+    margin: 0;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    color: #b00020;
+    white-space: nowrap;
 }
-.menu-isi button:hover { background: #f5f5f5; }
+
+.menu-isi button:hover {
+    background: var(--van);
+}
