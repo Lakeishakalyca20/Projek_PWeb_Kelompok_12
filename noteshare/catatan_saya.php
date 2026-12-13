@@ -27,14 +27,44 @@ include 'header.php';
 
 <div class="box">
     <div class="grid">
-        <?php while ($r = $data->fetch_assoc()): ?>
+    <?php while ($r = $data->fetch_assoc()): ?>
+        <div class="kartu-wrap">
             <?php kartu($r, $db); ?>
-        <?php endwhile; ?>
+
+            <div class="menu-titik">
+                <button type="button" class="btn-titik" onclick="toggleMenu(this)">⋮</button>
+                <div class="menu-isi">
+                    <form method="post" action="hapus.php"
+                          onsubmit="return confirm('Yakin ingin menghapus?')">
+                        <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                        <input type="hidden" name="aksi"
+                               value="<?= $tab == 'bookmark' ? 'hapus_bookmark' : 'hapus_catatan' ?>">
+                        <input type="hidden" name="tab" value="<?= $tab ?>">
+                        <button type="submit">
+                            <?= $tab == 'bookmark' ? 'Hapus dari bookmark' : '🗑 Hapus' ?>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <?php endwhile; ?>
     </div>
 
     <?php if ($data->num_rows == 0): ?>
         <p>Belum ada catatan di sini.</p>
     <?php endif; ?>
 </div>
-
+<script>
+    function toggleMenu(btn) {
+     document.querySelectorAll('.menu-isi.show').forEach(m => {
+    if (m !== btn.nextElementSibling) m.classList.remove('show');
+    });
+     btn.nextElementSibling.classList.toggle('show');
+    }
+    document.addEventListener('click', e => {
+    if (!e.target.closest('.menu-titik')) {
+     document.querySelectorAll('.menu-isi.show').forEach(m => m.classList.remove('show'));
+  }
+    });
+</script>
 <?php include 'footer.php'; ?>
