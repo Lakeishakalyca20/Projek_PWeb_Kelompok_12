@@ -1,6 +1,5 @@
 CREATE DATABASE IF NOT EXISTS noteshare CHARACTER SET utf8mb4;
 USE noteshare;
-
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nama VARCHAR(100) NOT NULL,
@@ -8,11 +7,8 @@ CREATE TABLE users (
   password VARCHAR(255) NOT NULL,
   univ VARCHAR(100), nim VARCHAR(30),
   link_ig VARCHAR(150), link_linkedin VARCHAR(150), bio TEXT,
-  foto VARCHAR(255) NULL,
-  banner VARCHAR(255) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
 CREATE TABLE catatan (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
@@ -25,7 +21,6 @@ CREATE TABLE catatan (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
-
 CREATE TABLE rating (
   id INT AUTO_INCREMENT PRIMARY KEY,
   catatan_id INT NOT NULL, user_id INT NOT NULL, nilai TINYINT NOT NULL,
@@ -33,29 +28,32 @@ CREATE TABLE rating (
   FOREIGN KEY (catatan_id) REFERENCES catatan(id) ON DELETE CASCADE,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
-
-CREATE TABLE folder (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  nama VARCHAR(100) NOT NULL,
-  warna VARCHAR(7) NOT NULL DEFAULT '#f6d77a',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
-
 CREATE TABLE bookmark (
   user_id INT NOT NULL, catatan_id INT NOT NULL,
-  folder_id INT NULL,
   PRIMARY KEY (user_id, catatan_id),
   FOREIGN KEY (catatan_id) REFERENCES catatan(id) ON DELETE CASCADE,
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-  FOREIGN KEY (folder_id) REFERENCES folder(id) ON DELETE SET NULL
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
-
 CREATE TABLE komentar (
   id INT AUTO_INCREMENT PRIMARY KEY,
   catatan_id INT NOT NULL, user_id INT NOT NULL, parent_id INT NULL,
   isi TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (catatan_id) REFERENCES catatan(id) ON DELETE CASCADE,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE riwayat_cari (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  kata VARCHAR(100) NOT NULL,
+  dicari_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_user_kata (user_id, kata),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE notif_baca (
+  user_id INT NOT NULL,
+  catatan_id INT NOT NULL,
+  dibaca_pada TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, catatan_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (catatan_id) REFERENCES catatan(id) ON DELETE CASCADE
 );

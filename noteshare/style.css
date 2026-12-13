@@ -768,3 +768,91 @@ body .beranda .rank a b {
     text-decoration: none;
     box-shadow: 0 4px 10px rgba(36, 83, 41, 0.15), inset 0 2px 2px #fff;
 }
+
+
+/* ==========================================================
+   NOTIFIKASI: bola biru = ada diskusi yang belum dibuka
+   (bagian tambahan, tidak mengubah tampilan atau animasi lain)
+   ========================================================== */
+.titik-notif {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: #2f9bd6;
+    border: 2px solid #fff;
+    vertical-align: middle;
+}
+
+/* bola biru di pojok tombol garis 3 */
+.top .burger .titik-notif {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    margin: 0;
+}
+
+/* menu "Notifikasi" di sidebar */
+#menu a.menu-notif {
+    display: flex;
+    align-items: center;
+}
+
+/* halaman daftar notifikasi */
+.notif-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    color: var(--txt);
+    text-decoration: none;
+}
+
+.notif-item + .notif-item {
+    border-top: 1px solid rgba(36, 83, 41, 0.1);
+}
+
+.notif-item.baru {
+    background: rgba(191, 227, 238, 0.35);
+}
+
+.notif-isi {
+    flex: 1;
+    min-width: 0;
+}
+
+.notif-isi b {
+    display: block;
+    color: var(--forest);
+}
+
+.notif-isi small {
+    display: block;
+    margin-top: 2px;
+    color: #4d6a4f;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.notif-isi .notif-waktu {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.notif-jml {
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #d7eef8;
+    color: #1d6d99;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.notif-item .titik-notif {
+    margin-left: 0;
+    flex: 0 0 auto;
+}
