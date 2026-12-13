@@ -428,3 +428,70 @@ footer {
 .menu-isi button:hover {
     background: var(--van);
 }
+
+/* ==========================================================
+   HALAMAN LOGIN / REGISTER
+   Wallpaper pola buku (SVG bawaan, tanpa file gambar tambahan)
+   Otomatis aktif di halaman yang punya elemen .auth
+   ========================================================== */
+body:has(.auth) {
+    min-height: 100vh;
+    background-color: var(--blue);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill-opacity='.6'%3E%3Cg transform='translate(18 22) rotate(-8)'%3E%3Crect width='12' height='36' rx='2' fill='%238fc3dc'/%3E%3Crect x='14' y='5' width='10' height='31' rx='2' fill='%239bb386'/%3E%3Crect x='26' width='12' height='36' rx='2' fill='%23f2d870'/%3E%3C/g%3E%3Cg transform='translate(86 88) rotate(10)'%3E%3Cpath d='M0 6Q14 0 28 6V34Q14 28 0 34Z' fill='%23fffdf3'/%3E%3Cpath d='M28 6Q42 0 56 6V34Q42 28 28 34Z' fill='%23dcecd2'/%3E%3C/g%3E%3Cg transform='translate(100 14) rotate(6)'%3E%3Crect width='30' height='22' rx='3' fill='%236f8a5a'/%3E%3Crect x='4' y='4' width='22' height='4' rx='1' fill='%23fffdf3'/%3E%3C/g%3E%3Cg transform='translate(14 98) rotate(-4)'%3E%3Crect width='34' height='10' rx='2' fill='%23f7e7a0'/%3E%3Crect y='12' width='30' height='10' rx='2' fill='%23bfe0ee'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #bfe0ee 0%, #fbf3cf 50%, #cfe6c4 100%);
+    background-attachment: fixed;
+}
+
+body:has(.auth) .auth {
+    margin: 0 auto;
+    padding: 70px 16px 40px;
+}
+
+body:has(.auth) .auth .box {
+    position: relative;
+    background: rgba(255, 253, 243, 0.92);
+    border: 2px solid #fff;
+    border-radius: 22px;
+    padding: 28px 26px 30px;
+    box-shadow: 0 12px 30px rgba(111, 138, 90, 0.28);
+    backdrop-filter: blur(4px);
+}
+
+body:has(.auth) .auth .box::before {
+    content: "📖";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: -58px auto 12px;
+    font-size: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sun), var(--mint));
+    border: 4px solid #fff;
+    box-shadow: var(--shadow);
+}
+
+body:has(.auth) .auth h1,
+body:has(.auth) .auth h2 {
+    margin: 0 0 6px;
+    color: var(--moss-d);
+}
+
+body:has(.auth) .auth button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px 18px;
+    background: linear-gradient(90deg, var(--moss-d), var(--moss));
+    font-size: 15px;
+    box-shadow: 0 4px 10px rgba(111, 138, 90, 0.35);
+}
+
+body:has(.auth) .auth button:hover {
+    background: linear-gradient(90deg, var(--moss), var(--moss-d));
+}
+
+body:has(.auth) .auth p {
+    font-size: 14px;
+}
