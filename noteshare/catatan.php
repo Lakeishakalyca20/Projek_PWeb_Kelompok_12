@@ -6,6 +6,77 @@ $id = (int)($_GET['id'] ?? 0);
 $uid = $_SESSION['uid'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Publish catatan (hanya pemilik)
+    if (isset($_POST['publish'])) {
+        $st = $db->prepare("UPDATE catatan SET status='publish' WHERE id=? AND user_id=?");
+        $st->bind_param("ii", $id, $uid);
+        $st->execute();
+        header("Location: catatan.php?id=$id");
+        exit;
+    }
+
+    // Simpan perbaikan (hanya pemilik, hanya selama masih draft)
+    if (isset($_POST['simpan_edit'])) {
+        $judul = trim($_POST['judul'] ?? '');
+        $mk    = trim($_POST['mata_kuliah'] ?? '');
+        $angk  = trim($_POST['angkatan'] ?? '');
+        $tag   = trim($_POST['tag'] ?? '');
+        $desk  = trim($_POST['deskripsi'] ?? '');
+
+        if ($judul !== '') {
+            $st = $db->prepare(
+                "UPDATE catatan SET judul=?, mata_kuliah=?, angkatan=?, tag=?, deskripsi=?
+                 WHERE id=? AND user_id=? AND status='draft'"
+            );
+            $st->bind_param("sssssii", $judul, $mk, $angk, $tag, $desk, $id, $uid);
+            $st->execute();
+
+            // TAMBAHAN: ganti thumbnail (opsional)
+            if (!empty($_FILES['thumb']['name']) && $_FILES['thumb']['error'] === UPLOAD_ERR_OK) {
+                $t = $_FILES['thumb'];
+                $ext_t = strtolower(pathinfo($t['name'], PATHINFO_EXTENSION));
+
+                if (
+                    in_array($ext_t, ['jpg', 'jpeg', 'png', 'webp'])
+                    && $t['size'] <= 2 * 1024 * 1024
+                    && @getimagesize($t['tmp_name'])
+                ) {
+                    $nama_t = 'thumb_' . bin2hex(random_bytes(8)) . '.' . $ext_t;
+
+                    if (move_uploaded_file($t['tmp_name'], __DIR__ . '/uploads/' . $nama_t)) {
+                        // Ambil thumbnail lama (untuk dihapus)
+                        $lama = $db->prepare("SELECT thumb FROM catatan WHERE id=? AND user_id=? AND status='draft'");
+                        $lama->bind_param("ii", $id, $uid);
+                        $lama->execute();
+                        $row = $lama->get_result()->fetch_assoc();
+
+                        $st = $db->prepare("UPDATE catatan SET thumb=? WHERE id=? AND user_id=? AND status='draft'");
+                        $st->bind_param("sii", $nama_t, $id, $uid);
+                        $st->execute();
+
+                        if (!empty($row['thumb'])) {
+                            $path_lama = __DIR__ . '/uploads/' . basename($row['thumb']);
+                            if (is_file($path_lama)) {
+                                unlink($path_lama);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        header("Location: catatan.php?id=$id");
+        exit;
+    }
+
+    // Rating & komentar hanya untuk catatan yang sudah publish
+    $cek = $db->prepare("SELECT status FROM catatan WHERE id=?");
+    $cek->bind_param("i", $id);
+    $cek->execute();
+    $stt = $cek->get_result()->fetch_assoc();
+    if (($stt['status'] ?? '') === 'draft') {
+        die("Catatan masih draft.");
+    }
+
     // Simpan rating
     if (isset($_POST['nilai'])) {
         $n = max(1, min(5, (int)$_POST['nilai']));
@@ -40,6 +111,9 @@ if (!$c || ($c['status'] == 'draft' && $c['user_id'] != $uid)) {
 }
 
 $ext = strtolower(pathinfo($c['file'], PATHINFO_EXTENSION));
+
+// Penanda catatan masih draft
+$draft = ($c['status'] == 'draft');
 
 // Nama file saat diunduh = judul catatan (karakter terlarang dibuang)
 $nama_unduh = trim(preg_replace('/[\\\\\/:*?"<>|]+/', '', $c['judul']));
@@ -86,20 +160,61 @@ include 'header.php';
 
         <p><?= nl2br(e($c['deskripsi'])) ?></p>
 
-        <a class="btn" href="uploads/<?= e($c['file']) ?>" download="<?= e($nama_unduh) ?>">Unduh</a>
-        <a class="btn alt" href="bookmark.php?id=<?= $id ?>&kembali=<?= urlencode("catatan.php?id=$id") ?>">♥ Simpan</a>
+        <?php if ($draft): ?>
+            <?php if ($c['user_id'] == $uid): ?>
+                <form method="post" style="display:inline">
+                    <button class="btn" name="publish" value="1">Publish</button>
+                </form>
+            <?php endif; ?>
+        <?php else: ?>
+            <a class="btn" href="uploads/<?= e($c['file']) ?>" download="<?= e($nama_unduh) ?>">Unduh</a>
+            <a class="btn alt" href="bookmark.php?id=<?= $id ?>&kembali=<?= urlencode("catatan.php?id=$id") ?>">♥ Simpan</a>
 
-        <form method="post" style="margin-top:14px">
-            Beri rating:
-            <select name="nilai" style="width:auto">
-                <?php for ($i = 5; $i >= 1; $i--): ?>
-                    <option value="<?= $i ?>"><?= $i ?> ★</option>
-                <?php endfor; ?>
-            </select>
-            <button>Kirim</button>
-        </form>
+            <form method="post" style="margin-top:14px">
+                Beri rating:
+                <select name="nilai" style="width:auto">
+                    <?php for ($i = 5; $i >= 1; $i--): ?>
+                        <option value="<?= $i ?>"><?= $i ?> ★</option>
+                    <?php endfor; ?>
+                </select>
+                <button>Kirim</button>
+            </form>
+        <?php endif; ?>
     </div>
 
+    <?php if ($draft): ?>
+    <!-- Form perbaikan selama masih draft -->
+    <div class="box">
+        <h3>Perbaiki Catatan</h3>
+        <p class="meta">Masih draft, periksa dan perbaiki dulu sebelum Publish.</p>
+
+        <form method="post" enctype="multipart/form-data">
+            <label>Judul</label>
+            <input name="judul" value="<?= e($c['judul']) ?>" required>
+
+            <label>Mata kuliah</label>
+            <input name="mata_kuliah" value="<?= e($c['mata_kuliah']) ?>">
+
+            <label>Angkatan</label>
+            <input name="angkatan" value="<?= e($c['angkatan']) ?>">
+
+            <label>Tag (pisahkan koma)</label>
+            <input name="tag" value="<?= e($c['tag']) ?>">
+
+            <label>Deskripsi</label>
+            <textarea name="deskripsi" rows="4"><?= e($c['deskripsi']) ?></textarea>
+
+            <!-- TAMBAHAN: thumbnail -->
+            <label>Thumbnail (opsional; jpg, png, webp; maks 2 MB)</label>
+            <?php if (!empty($c['thumb'])): ?>
+                <img src="uploads/<?= e($c['thumb']) ?>" alt="" style="max-width:160px; border-radius:12px; display:block; margin:6px 0">
+            <?php endif; ?>
+            <input type="file" name="thumb" accept=".jpg,.jpeg,.png,.webp">
+
+            <button name="simpan_edit" value="1">Simpan Perbaikan</button>
+        </form>
+    </div>
+    <?php else: ?>
     <!-- Forum diskusi -->
     <div class="box">
         <h3>Forum Diskusi</h3>
@@ -136,6 +251,7 @@ include 'header.php';
             <?php endif; ?>
         <?php endforeach; ?>
     </div>
+    <?php endif; ?>
 
 </div>
 
