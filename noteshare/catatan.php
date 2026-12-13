@@ -41,6 +41,13 @@ if (!$c || ($c['status'] == 'draft' && $c['user_id'] != $uid)) {
 
 $ext = strtolower(pathinfo($c['file'], PATHINFO_EXTENSION));
 
+// Nama file saat diunduh = judul catatan (karakter terlarang dibuang)
+$nama_unduh = trim(preg_replace('/[\\\\\/:*?"<>|]+/', '', $c['judul']));
+if ($nama_unduh === '') {
+    $nama_unduh = 'catatan';
+}
+$nama_unduh .= '.' . $ext;
+
 $ks = $db->prepare(
     "SELECT k.*, u.nama
      FROM komentar k JOIN users u ON u.id=k.user_id
@@ -79,7 +86,7 @@ include 'header.php';
 
         <p><?= nl2br(e($c['deskripsi'])) ?></p>
 
-        <a class="btn" href="uploads/<?= e($c['file']) ?>" download>Unduh</a>
+        <a class="btn" href="uploads/<?= e($c['file']) ?>" download="<?= e($nama_unduh) ?>">Unduh</a>
         <a class="btn alt" href="bookmark.php?id=<?= $id ?>&kembali=<?= urlencode("catatan.php?id=$id") ?>">♥ Simpan</a>
 
         <form method="post" style="margin-top:14px">
