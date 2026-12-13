@@ -668,6 +668,7 @@ button[type="submit"]:active {
 body:has(#menu.buka) .top .burger {
     transform: translateX(-195px);   /* makin besar angkanya, makin jauh geser */
 }
+<<<<<<< HEAD
 
 /* ==========================================================
    Panel Top Rating (beranda.php) - warna tetap

@@ -34,6 +34,15 @@ include 'header.php';
             <div class="menu-titik">
                 <button type="button" class="btn-titik" onclick="toggleMenu(this)">⋮</button>
                 <div class="menu-isi">
+
+                    <?php if ($tab == 'draft'): ?>
+                        <form method="post" action="publish.php"
+                              onsubmit="return confirm('Publikasikan catatan ini?')">
+                            <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                            <button type="submit" class="aksi-publish">Publish</button>
+                        </form>
+                    <?php endif; ?>
+
                     <form method="post" action="hapus.php"
                           onsubmit="return confirm('Yakin ingin menghapus?')">
                         <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
@@ -44,6 +53,7 @@ include 'header.php';
                             <?= $tab == 'bookmark' ? 'Hapus dari bookmark' : '🗑 Hapus' ?>
                         </button>
                     </form>
+
                 </div>
             </div>
         </div>
