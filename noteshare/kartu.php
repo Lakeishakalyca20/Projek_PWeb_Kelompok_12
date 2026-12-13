@@ -2,11 +2,17 @@
 function kartu($r, $db)
 {
     $ext = strtolower(pathinfo($r['file'], PATHINFO_EXTENSION));
+    $thumb_file = $r['thumb'] ?? '';
 
-    if (in_array($ext, ['jpg', 'jpeg', 'png'])) {
+    if ($thumb_file !== '' && is_file(__DIR__ . '/uploads/' . basename($thumb_file))) {
+        // 1) Pakai thumbnail yang diupload pengirim
+        $thumb = "<img src='uploads/" . e($thumb_file) . "' alt=''>";
+    } elseif (in_array($ext, ['jpg', 'jpeg', 'png'])) {
+        // 2) Kalau file catatannya gambar, pakai gambar itu
         $thumb = "<img src='uploads/" . e($r['file']) . "' alt=''>";
     } else {
-        $thumb = "<div class='ext'>" . strtoupper($ext) . "</div>";
+        // 3) Tidak ada thumbnail: tampilkan kotak jenis file
+        $thumb = "<div class='ext'>" . strtoupper(e($ext)) . "</div>";
     }
 
     $fav = '♡';

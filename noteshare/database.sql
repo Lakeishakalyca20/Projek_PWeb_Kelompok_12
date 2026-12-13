@@ -16,6 +16,7 @@ CREATE TABLE catatan (
   mata_kuliah VARCHAR(100) NOT NULL,
   angkatan VARCHAR(10), tag VARCHAR(150), deskripsi TEXT,
   file VARCHAR(255) NOT NULL,
+  thumb VARCHAR(255) NULL,
   status ENUM('publish','draft') DEFAULT 'publish',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE

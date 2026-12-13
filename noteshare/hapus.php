@@ -11,16 +11,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $id > 0) {
 
     if ($aksi === 'hapus_catatan') {
         // Pastikan catatan ini milik user yang login
-        $stmt = $db->prepare("SELECT file FROM catatan WHERE id=? AND user_id=?");
+        $stmt = $db->prepare("SELECT file, thumb FROM catatan WHERE id=? AND user_id=?");
         $stmt->bind_param("ii", $id, $uid);
         $stmt->execute();
         $d = $stmt->get_result()->fetch_assoc();
 
         if ($d) {
-            // Hapus file fisik
+            // Hapus file fisik catatan
             $path = __DIR__ . '/uploads/' . basename($d['file']);
             if (is_file($path)) {
                 unlink($path);
+            }
+
+            // Hapus file thumbnail (kalau ada)
+            if (!empty($d['thumb'])) {
+                $path_t = __DIR__ . '/uploads/' . basename($d['thumb']);
+                if (is_file($path_t)) {
+                    unlink($path_t);
+                }
             }
 
             // Hapus data yang terkait (tambahkan tabel lain jika ada, misal komentar/rating)
