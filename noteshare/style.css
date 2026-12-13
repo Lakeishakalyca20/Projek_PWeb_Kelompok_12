@@ -668,3 +668,4 @@ button[type="submit"]:active {
 body:has(#menu.buka) .top .burger {
     transform: translateX(-195px);   /* makin besar angkanya, makin jauh geser */
 }
+.kartu-wrap .menu-titik .menu-isi button.aksi-publish { color: #3b6d11; }
