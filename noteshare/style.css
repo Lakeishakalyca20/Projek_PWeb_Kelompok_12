@@ -1,18 +1,26 @@
 /* ==========================================================
-   Palet: hijau soft (sage) + kuning soft (butter) + biru soft (sky)
-   Semua class lama tetap sama, tinggal ganti file CSS-nya.
+   TEMA "HUTAN CERIA" - hijau daun, kuning lime, biru langit
    ========================================================== */
 :root {
-    --blue: #bfe0ee;        /* biru langit lembut */
-    --blue-d: #8fc3dc;      /* biru lebih pekat (hover/border) */
-    --moss: #9bb386;        /* hijau sage */
-    --moss-d: #6f8a5a;      /* hijau tua lembut (link, hover) */
-    --mint: #dcecd2;        /* hijau muda (aksen halus) */
-    --van: #fbf3cf;         /* kuning butter (background) */
-    --sun: #f7e7a0;         /* kuning sedikit lebih kuat */
-    --card: #fffdf3;        /* putih hangat untuk kartu */
-    --txt: #2f3d33;
-    --shadow: 0 3px 10px rgba(111, 138, 90, 0.18);
+    --forest: #245329;
+    --leaf: #669524;
+    --leaf-d: #4f7a1b;
+    --lime: #a0be30;
+    --lime-l: #dff3a0;
+    --sun: #f2ec7e;
+    --sun-d: #efe842;
+    --brown: #a47b12;
+
+    /* nama lama, tetap ada supaya bagian lain aman */
+    --blue: #bfe3ee;
+    --blue-d: #8ccbe0;
+    --moss: #669524;
+    --moss-d: #4f7a1b;
+    --mint: #e3f4bd;
+    --van: #fbf8d2;
+    --card: #fffef2;
+    --txt: #1f3a22;
+    --shadow: 0 4px 12px rgba(36, 83, 41, 0.16);
 }
 
 * {
@@ -20,19 +28,32 @@
 }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
     margin: 0;
-    background: linear-gradient(180deg, var(--van) 0%, var(--mint) 100%) fixed;
-    color: var(--txt);
+    min-height: 100vh;
     line-height: 1.5;
+    color: var(--txt);
+    background-color: #f7f6c9;
+    background-image:
+        radial-gradient(ellipse 70% 55% at 0% 0%, #bfe3ee 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 100% 0%, #f6f19a 0%, transparent 70%),
+        radial-gradient(ellipse 80% 60% at 50% 100%, #d3ec92 0%, transparent 75%),
+        radial-gradient(ellipse 40% 40% at 95% 70%, #cdeaf2 0%, transparent 70%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+h2,
+h3 {
+    color: var(--forest);
 }
 
 a {
-    color: var(--moss-d);
+    color: var(--leaf-d);
 }
 
 a:hover {
-    color: var(--txt);
+    color: var(--forest);
 }
 
 :focus-visible {
@@ -45,15 +66,19 @@ a:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(90deg, var(--blue) 0%, var(--mint) 100%);
+    background: var(--forest);
     padding: 10px 20px;
-    border-bottom: 3px solid var(--sun);
+    border-bottom: 4px solid var(--sun-d);
 }
 
 .top a {
     text-decoration: none;
-    color: var(--txt);
+    color: #fdf9d0;
     font-size: 20px;
+}
+
+.top a:hover {
+    color: var(--sun-d);
 }
 
 .brand {
@@ -66,8 +91,8 @@ a:hover {
     font-size: 26px;
     cursor: pointer;
     margin: 0;
-    color: var(--txt);
     padding: 0;
+    color: #fdf9d0;
 }
 
 #menu {
@@ -76,11 +101,11 @@ a:hover {
     right: -220px;
     width: 210px;
     height: 100%;
-    background: linear-gradient(180deg, var(--blue) 0%, var(--mint) 100%);
+    background: var(--forest);
     padding: 70px 16px;
     transition: 0.25s;
     z-index: 9;
-    box-shadow: -2px 0 8px rgba(47, 61, 51, 0.18);
+    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.25);
 }
 
 #menu.buka {
@@ -91,13 +116,14 @@ a:hover {
     display: block;
     padding: 12px 8px;
     text-decoration: none;
-    color: var(--txt);
-    border-bottom: 1px solid #fff9;
+    color: #fdf9d0;
+    border-bottom: 1px solid rgba(253, 249, 208, 0.18);
     border-radius: 8px;
 }
 
 #menu a:hover {
-    background: var(--sun);
+    background: rgba(239, 232, 66, 0.2);
+    color: #fff;
 }
 
 main {
@@ -106,7 +132,7 @@ main {
     padding: 0 16px;
 }
 
-/* ---------- Kartu ---------- */
+/* ---------- Kartu & kotak ---------- */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -115,15 +141,15 @@ main {
 
 .kartu {
     position: relative;
-    background: var(--card);
-    border: 2px solid var(--blue);
+    background: rgba(255, 254, 242, 0.94);
+    border: 2px solid var(--lime-l);
     border-radius: 14px;
     padding: 10px;
     box-shadow: var(--shadow);
 }
 
 .kartu:hover {
-    border-color: var(--moss);
+    border-color: var(--leaf);
 }
 
 .kartu a {
@@ -146,16 +172,18 @@ main {
     justify-content: center;
     font-weight: bold;
     font-size: 22px;
-    background: linear-gradient(135deg, var(--blue) 0%, var(--sun) 100%);
+    color: var(--forest);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--lime-l) 55%, var(--sun) 100%);
 }
 
 .kartu h4 {
     margin: 8px 0 4px;
+    color: var(--forest);
 }
 
 .meta {
     font-size: 12px;
-    color: #5b6b5f;
+    color: #4d6a4f;
 }
 
 .love {
@@ -167,27 +195,15 @@ main {
 }
 
 .box {
-    background: var(--card);
+    background: rgba(255, 254, 242, 0.94);
+    border: 2px solid var(--lime-l);
     border-radius: 14px;
     padding: 18px;
     margin-bottom: 14px;
-    border: 2px solid var(--blue);
     box-shadow: var(--shadow);
 }
 
-/* ---------- Login / Register ---------- */
-.auth {
-    max-width: 360px;
-    margin: 60px auto;
-    text-align: center;
-}
-
-.auth .box {
-    background: linear-gradient(160deg, var(--blue) 0%, var(--mint) 100%);
-    border: 0;
-}
-
-/* ---------- Form ---------- */
+/* ---------- Form & tombol ---------- */
 label {
     display: block;
     text-align: left;
@@ -211,8 +227,8 @@ input:focus,
 textarea:focus,
 select:focus {
     outline: none;
-    border-color: var(--moss);
-    box-shadow: 0 0 0 3px var(--sun);
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 3px rgba(160, 190, 48, 0.35);
 }
 
 textarea {
@@ -221,7 +237,7 @@ textarea {
 
 button,
 .btn {
-    background: var(--moss-d);
+    background: var(--leaf-d);
     color: #fff;
     border: 0;
     padding: 10px 18px;
@@ -236,18 +252,18 @@ button,
 
 button:hover,
 .btn:hover {
-    background: var(--moss);
+    background: var(--leaf);
     color: #fff;
 }
 
 .btn.alt {
     background: var(--sun);
-    color: var(--txt);
+    color: var(--forest);
 }
 
 .btn.alt:hover {
     background: var(--blue);
-    color: var(--txt);
+    color: var(--forest);
 }
 
 .cari {
@@ -271,7 +287,7 @@ button:hover,
 
 .ok {
     background: var(--mint);
-    color: #2f5a35;
+    color: var(--forest);
 }
 
 /* ---------- Detail ---------- */
@@ -279,12 +295,6 @@ button:hover,
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 14px;
-}
-
-@media (max-width: 760px) {
-    .detail {
-        grid-template-columns: 1fr;
-    }
 }
 
 .prev {
@@ -300,8 +310,8 @@ button:hover,
 }
 
 .komen {
-    border-left: 4px solid var(--moss);
-    background: #fffbe6;
+    border-left: 4px solid var(--leaf);
+    background: #fbfbe3;
     border-radius: 0 10px 10px 0;
     padding: 6px 10px;
     margin: 10px 0;
@@ -320,7 +330,7 @@ button:hover,
     background: var(--blue);
     border-radius: 10px 10px 0 0;
     text-decoration: none;
-    color: var(--txt);
+    color: var(--forest);
     margin-right: 4px;
 }
 
@@ -329,7 +339,7 @@ button:hover,
 }
 
 .tabs a.on {
-    background: var(--moss-d);
+    background: var(--leaf-d);
     color: #fff;
 }
 
@@ -340,6 +350,7 @@ button:hover,
 }
 
 @media (max-width: 760px) {
+    .detail,
     .dua {
         grid-template-columns: 1fr;
     }
@@ -349,7 +360,7 @@ button:hover,
     width: 90px;
     height: 90px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--blue) 0%, var(--sun) 100%);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--lime-l) 60%, var(--sun) 100%);
     border: 3px solid #fff;
     box-shadow: var(--shadow);
     display: flex;
@@ -366,7 +377,7 @@ footer {
     opacity: 0.75;
 }
 
-/* ---------- Menu titik tiga (hapus dll.) ---------- */
+/* ---------- Menu titik tiga ---------- */
 .kartu-wrap {
     position: relative;
 }
@@ -429,18 +440,42 @@ footer {
     background: var(--van);
 }
 
+/* ---------- Pola buku tipis (selain halaman login) ---------- */
+body:not(:has(.auth))::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.28;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill-opacity='.4'%3E%3Cg transform='translate(20 24) rotate(-8)'%3E%3Crect width='12' height='36' rx='2' fill='%238ccbe0'/%3E%3Crect x='14' y='5' width='10' height='31' rx='2' fill='%23669524'/%3E%3Crect x='26' width='12' height='36' rx='2' fill='%23efe842'/%3E%3C/g%3E%3Cg transform='translate(98 98) rotate(10)'%3E%3Cpath d='M0 6Q14 0 28 6V34Q14 28 0 34Z' fill='%23fffef2'/%3E%3Cpath d='M28 6Q42 0 56 6V34Q42 28 28 34Z' fill='%23dff3a0'/%3E%3C/g%3E%3Cg transform='translate(112 16) rotate(6)'%3E%3Crect width='30' height='22' rx='3' fill='%23a47b12'/%3E%3Crect x='4' y='4' width='22' height='4' rx='1' fill='%23fffef2'/%3E%3C/g%3E%3Cg transform='translate(14 110) rotate(-4)'%3E%3Crect width='34' height='10' rx='2' fill='%23a0be30'/%3E%3Crect y='12' width='30' height='10' rx='2' fill='%238ccbe0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
 /* ==========================================================
-   HALAMAN LOGIN / REGISTER
-   Wallpaper pola buku (SVG bawaan, tanpa file gambar tambahan)
-   Otomatis aktif di halaman yang punya elemen .auth
+   HALAMAN LOGIN / REGISTER (wallpaper pola buku)
+   Aktif di halaman yang punya elemen .auth
    ========================================================== */
 body:has(.auth) {
-    min-height: 100vh;
     background-color: var(--blue);
     background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill-opacity='.6'%3E%3Cg transform='translate(18 22) rotate(-8)'%3E%3Crect width='12' height='36' rx='2' fill='%238fc3dc'/%3E%3Crect x='14' y='5' width='10' height='31' rx='2' fill='%239bb386'/%3E%3Crect x='26' width='12' height='36' rx='2' fill='%23f2d870'/%3E%3C/g%3E%3Cg transform='translate(86 88) rotate(10)'%3E%3Cpath d='M0 6Q14 0 28 6V34Q14 28 0 34Z' fill='%23fffdf3'/%3E%3Cpath d='M28 6Q42 0 56 6V34Q42 28 28 34Z' fill='%23dcecd2'/%3E%3C/g%3E%3Cg transform='translate(100 14) rotate(6)'%3E%3Crect width='30' height='22' rx='3' fill='%236f8a5a'/%3E%3Crect x='4' y='4' width='22' height='4' rx='1' fill='%23fffdf3'/%3E%3C/g%3E%3Cg transform='translate(14 98) rotate(-4)'%3E%3Crect width='34' height='10' rx='2' fill='%23f7e7a0'/%3E%3Crect y='12' width='30' height='10' rx='2' fill='%23bfe0ee'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(135deg, #bfe0ee 0%, #fbf3cf 50%, #cfe6c4 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill-opacity='.6'%3E%3Cg transform='translate(18 22) rotate(-8)'%3E%3Crect width='12' height='36' rx='2' fill='%238ccbe0'/%3E%3Crect x='14' y='5' width='10' height='31' rx='2' fill='%23669524'/%3E%3Crect x='26' width='12' height='36' rx='2' fill='%23efe842'/%3E%3C/g%3E%3Cg transform='translate(86 88) rotate(10)'%3E%3Cpath d='M0 6Q14 0 28 6V34Q14 28 0 34Z' fill='%23fffef2'/%3E%3Cpath d='M28 6Q42 0 56 6V34Q42 28 28 34Z' fill='%23dff3a0'/%3E%3C/g%3E%3Cg transform='translate(100 14) rotate(6)'%3E%3Crect width='30' height='22' rx='3' fill='%23a47b12'/%3E%3Crect x='4' y='4' width='22' height='4' rx='1' fill='%23fffef2'/%3E%3C/g%3E%3Cg transform='translate(14 98) rotate(-4)'%3E%3Crect width='34' height='10' rx='2' fill='%23a0be30'/%3E%3Crect y='12' width='30' height='10' rx='2' fill='%238ccbe0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(160deg, #bfe3ee 0%, #f6f19a 50%, #c9e68a 100%);
+    /* ini perbaikannya: pola diulang memenuhi layar */
+    background-repeat: repeat, no-repeat;
+    background-size: 160px 160px, cover;
     background-attachment: fixed;
+}
+
+.auth {
+    max-width: 360px;
+    text-align: center;
 }
 
 body:has(.auth) .auth {
@@ -450,11 +485,11 @@ body:has(.auth) .auth {
 
 body:has(.auth) .auth .box {
     position: relative;
-    background: rgba(255, 253, 243, 0.92);
+    background: rgba(255, 254, 242, 0.94);
     border: 2px solid #fff;
     border-radius: 22px;
     padding: 28px 26px 30px;
-    box-shadow: 0 12px 30px rgba(111, 138, 90, 0.28);
+    box-shadow: 0 14px 32px rgba(36, 83, 41, 0.28);
     backdrop-filter: blur(4px);
 }
 
@@ -476,22 +511,160 @@ body:has(.auth) .auth .box::before {
 body:has(.auth) .auth h1,
 body:has(.auth) .auth h2 {
     margin: 0 0 6px;
-    color: var(--moss-d);
+    color: var(--forest);
 }
 
 body:has(.auth) .auth button {
     width: 100%;
     margin-top: 18px;
     padding: 12px 18px;
-    background: linear-gradient(90deg, var(--moss-d), var(--moss));
     font-size: 15px;
-    box-shadow: 0 4px 10px rgba(111, 138, 90, 0.35);
+    background: linear-gradient(90deg, var(--leaf-d), var(--lime));
+    box-shadow: 0 4px 10px rgba(36, 83, 41, 0.3);
 }
 
 body:has(.auth) .auth button:hover {
-    background: linear-gradient(90deg, var(--moss), var(--moss-d));
+    background: linear-gradient(90deg, var(--forest), var(--leaf-d));
 }
 
 body:has(.auth) .auth p {
     font-size: 14px;
+}
+
+/* ==========================================================
+   EFEK ala Figma: drop shadow, inner shadow, background blur
+   Warna tetap sama.
+   ========================================================== */
+
+/* ---------- Sidebar melayang + kaca buram ---------- */
+#menu {
+    top: 10px;
+    height: calc(100% - 20px);
+    background: rgba(36, 83, 41, 0.86);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-radius: 26px 0 0 26px;
+    border: 1px solid rgba(253, 249, 208, 0.25);
+    border-right: 0;
+    box-shadow: none;
+}
+
+#menu.buka {
+    box-shadow:
+        -12px 12px 32px rgba(36, 83, 41, 0.35),
+        inset 2px 2px 8px rgba(255, 255, 255, 0.15);
+}
+
+#menu a {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(253, 249, 208, 0.14);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.18),
+        inset 0 1px 2px rgba(255, 255, 255, 0.18);
+    transition: transform 0.2s, background 0.2s;
+}
+
+#menu a:hover {
+    background: rgba(239, 232, 66, 0.2);
+    transform: translateX(-4px);
+}
+
+/* ---------- Kartu & kotak ---------- */
+.kartu,
+.box {
+    background: rgba(255, 254, 242, 0.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid #fff;
+    border-radius: 22px;
+    box-shadow:
+        0 12px 28px rgba(36, 83, 41, 0.16),
+        inset 0 -4px 10px rgba(160, 190, 48, 0.18),
+        inset 0 2px 3px #fff;
+}
+
+.kartu:hover {
+    border-color: var(--lime);
+}
+
+.kartu img,
+.ext {
+    border-radius: 16px;
+    box-shadow: inset 0 3px 10px rgba(36, 83, 41, 0.18);
+}
+
+/* ---------- Kolom search & input ---------- */
+input,
+textarea,
+select {
+    box-shadow: inset 0 3px 8px rgba(36, 83, 41, 0.12);
+}
+
+/* ==========================================================
+   NAVBAR NoteShare jadi elemen melayang (warna tetap)
+   ========================================================== */
+.top {
+    margin: 12px 16px 0;
+    padding: 12px 18px;
+    border: 1px solid rgba(253, 249, 208, 0.25);
+    border-bottom: 4px solid var(--sun-d);
+    border-radius: 24px;
+    box-shadow:
+        0 12px 26px rgba(36, 83, 41, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.22),
+        inset 0 -6px 12px rgba(0, 0, 0, 0.14);
+}
+
+.top .burger {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.22),
+        inset 0 1px 3px rgba(255, 255, 255, 0.3);
+}
+
+.top .burger:hover {
+    background: rgba(239, 232, 66, 0.22);
+}
+
+/* ---------- Tombol timbul, ditekan jadi masuk ---------- */
+.btn,
+button[type="submit"] {
+    box-shadow:
+        0 6px 14px rgba(36, 83, 41, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.btn:active,
+button[type="submit"]:active {
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Kartu terangkat saat disorot ---------- */
+.kartu {
+    transition: transform 0.2s;
+}
+
+.kartu:hover {
+    transform: translateY(-4px);
+}
+
+/* ---------- Tombol garis 3 tetap di atas sidebar ---------- */
+.top .burger {
+    position: relative;
+    z-index: 10;    /* sidebar (#menu) z-index-nya 9 */
+}
+
+/* ---------- Garis 3 ikut bergeser bareng sidebar ---------- */
+.top .burger {
+    transition: transform 0.25s, background 0.2s;   /* durasi sama dengan #menu */
+}
+
+body:has(#menu.buka) .top .burger {
+    transform: translateX(-195px);   /* makin besar angkanya, makin jauh geser */
 }
