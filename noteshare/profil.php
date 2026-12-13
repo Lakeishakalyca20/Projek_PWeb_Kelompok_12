@@ -5,6 +5,70 @@ include 'kartu.php';
 
 $id = (int)($_GET['id'] ?? $_SESSION['uid']);
 
+// TAMBAHAN: hapus akun sendiri (selalu akun yang sedang login)
+function hapus_jika_ada($db, $tabel, $kondisi)
+{
+    $cek = $db->query("SHOW TABLES LIKE '" . $db->real_escape_string($tabel) . "'");
+    if ($cek && $cek->num_rows > 0) {
+        $db->query("DELETE FROM `$tabel` WHERE $kondisi");
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_akun'])) {
+    $x = (int)$_SESSION['uid'];
+
+    try {
+        $db->begin_transaction();
+
+        // Catat file fisik milik user untuk dihapus setelah database berhasil
+        $st = $db->prepare("SELECT file, thumb FROM catatan WHERE user_id=?");
+        $st->bind_param("i", $x);
+        $st->execute();
+        $files = $st->get_result()->fetch_all(MYSQLI_ASSOC);
+
+        $milik = "(SELECT id FROM catatan WHERE user_id=$x)";
+
+        // Data yang menempel pada catatan milik user
+        hapus_jika_ada($db, 'rating', "catatan_id IN $milik");
+        hapus_jika_ada($db, 'komentar', "catatan_id IN $milik");
+        hapus_jika_ada($db, 'bookmark', "catatan_id IN $milik");
+        hapus_jika_ada($db, 'bookmarks', "catatan_id IN $milik");
+
+        // Aktivitas user di catatan orang lain
+        hapus_jika_ada($db, 'rating', "user_id=$x");
+        hapus_jika_ada($db, 'bookmark', "user_id=$x");
+        hapus_jika_ada($db, 'bookmarks', "user_id=$x");
+        // balasan orang lain pada komentar user dihapus dulu, lalu komentar user
+        hapus_jika_ada($db, 'komentar', "parent_id IN (SELECT id FROM (SELECT id FROM komentar WHERE user_id=$x) t)");
+        hapus_jika_ada($db, 'komentar', "user_id=$x");
+
+        // Catatan lalu akun
+        $db->query("DELETE FROM catatan WHERE user_id=$x");
+        $db->query("DELETE FROM users WHERE id=$x");
+
+        $db->commit();
+
+        // Hapus file fisik
+        foreach ($files as $f) {
+            foreach (['file', 'thumb'] as $k) {
+                if (!empty($f[$k])) {
+                    $p = __DIR__ . '/uploads/' . basename($f[$k]);
+                    if (is_file($p)) {
+                        unlink($p);
+                    }
+                }
+            }
+        }
+
+        session_destroy();
+        header("Location: login.php");
+        exit;
+    } catch (Throwable $err) {
+        $db->rollback();
+        $pesan_hapus = "Akun gagal dihapus: " . $err->getMessage();
+    }
+}
+
 $st = $db->prepare("SELECT * FROM users WHERE id=?");
 $st->bind_param("i", $id);
 $st->execute();
@@ -16,16 +80,14 @@ if (!$u) {
 
 $data = ambil_catatan($db, "c.user_id=? AND c.status='publish'", "c.created_at DESC", 30, "i", [$id]);
 
-$folder = 'uploads_profil';   // sama dengan di profil_edit.php
-
 include 'header.php';
 ?>
 
+<!-- TAMBAHAN: kartu catatan tidak memanjang ke bawah -->
 <style>
-.kartu-profil.punya-banner:has(> .avatar)::before { background: var(--banner) center / cover no-repeat; }
-.kartu-profil .avatar { overflow: hidden; }
-.kartu-profil .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .dua { align-items: start; }
+.dua .grid { align-items: start; align-content: start; }
+.dua .grid > * { height: auto; min-height: 0; align-self: start; }
 </style>
 
 <h2>Catatan yang dipublish <?= e($u['nama']) ?></h2>
@@ -38,15 +100,8 @@ include 'header.php';
         <?php endwhile; ?>
     </div>
 
-    <div class="box kartu-profil <?= !empty($u['banner']) ? 'punya-banner' : '' ?>"
-         <?php if (!empty($u['banner'])): ?>style="--banner: url('<?= $folder . '/' . e($u['banner']) ?>')"<?php endif; ?>>
-        <div class="avatar">
-            <?php if (!empty($u['foto'])): ?>
-                <img src="<?= $folder . '/' . e($u['foto']) ?>" alt="Foto <?= e($u['nama']) ?>">
-            <?php else: ?>
-                👤
-            <?php endif; ?>
-        </div>
+    <div class="box" style="text-align:center">
+        <div class="avatar">👤</div>
         <h3><?= e($u['nama']) ?></h3>
         <p>
             <?= e($u['univ']) ?><br>
@@ -65,6 +120,19 @@ include 'header.php';
 
         <?php if ($id == $_SESSION['uid']): ?>
             <a class="btn" href="profil_edit.php">Ubah</a>
+
+            <!-- TAMBAHAN: tombol Hapus Akun -->
+            <?php if (!empty($pesan_hapus)): ?>
+                <p style="color:#b00020"><?= e($pesan_hapus) ?></p>
+            <?php endif; ?>
+
+            <form method="post" style="margin-top:12px"
+                  onsubmit="return confirm('Akun dan SEMUA catatanmu akan dihapus permanen. Lanjutkan?')">
+                <button name="hapus_akun" value="1"
+                        style="background:#b00020; color:#fff">
+                    Hapus Akun
+                </button>
+            </form>
         <?php endif; ?>
     </div>
 
