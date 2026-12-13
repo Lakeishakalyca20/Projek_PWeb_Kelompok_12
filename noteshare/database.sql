@@ -41,3 +41,7 @@ CREATE TABLE komentar (
   FOREIGN KEY (catatan_id) REFERENCES catatan(id) ON DELETE CASCADE,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+ALTER TABLE users
+    ADD foto VARCHAR(255) NULL,
+    ADD banner VARCHAR(255) NULL;
